@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/test/"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: "https://quantumsoul.fr/sitemap.xml",

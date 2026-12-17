@@ -11,12 +11,13 @@ export function useAiBotLogic() {
   const [isOpen, setIsOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
-  // On initialise le chat avec le message de bienvenue de l'IA
+  // On initialise le chat avec un message de bienvenue soigné
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "ai",
-      content: "Bonjour je suis le chat bot ia de QuantumSoul je suis la pour vous convaincre et vous aider a vous decider sur notre Startup"
-    }
+      content:
+        "Bonjour ! Je suis l'assistant IA de **QuantumSoul**. Comment puis-je vous aider aujourd'hui ? Je peux vous présenter nos services, nos réalisations ou vous orienter vers le pack adapté à votre projet.",
+    },
   ]);
   const inputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -32,6 +33,18 @@ export function useAiBotLogic() {
     window.addEventListener("open-ai-bot", handleOpenEvent);
     return () => window.removeEventListener("open-ai-bot", handleOpenEvent);
   }, []);
+
+  // Fermer avec la touche Échap lorsque le chatbot est ouvert
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   // Auto-scroll vers le bas quand un nouveau message est ajouté
   useEffect(() => {

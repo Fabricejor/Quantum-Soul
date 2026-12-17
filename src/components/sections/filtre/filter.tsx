@@ -4,9 +4,10 @@ import React, { useState, useRef, useEffect } from "react";
 import { useFilter } from "@/contexts/FilterContext";
 
 const filterOptions = [
+  "Tous",
   "Projets",
-  "Études de cas",
   "Articles de recherche",
+  "Études de cas",
   "Tutoriels / Insights IA",
 ];
 
@@ -50,7 +51,8 @@ export default function Filter() {
             <div className="relative">
               <input
                 type="text"
-                placeholder="Rechercher..."
+                placeholder="Rechercher un projet ou un article..."
+                aria-label="Rechercher un projet ou un article"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full px-6 py-3.5 md:py-4 rounded-full text-white placeholder-white/50 font-medium tracking-wide transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-white/20 text-sm md:text-base"
@@ -75,7 +77,11 @@ export default function Filter() {
           {/* Dropdown pour les catégories */}
           <div className="relative" ref={dropdownRef}>
             <button
+              type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              aria-expanded={isDropdownOpen}
+              aria-haspopup="listbox"
+              aria-label="Filtrer par catégorie"
               className="relative group px-6 md:px-8 py-3.5 md:py-4 rounded-full text-white font-semibold tracking-wide transition-all duration-300 transform hover:scale-105 active:scale-95 text-sm md:text-base min-w-[200px] md:min-w-[240px] flex items-center justify-between gap-3"
               style={liquidGlassStyle}
             >

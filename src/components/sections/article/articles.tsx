@@ -3,8 +3,12 @@
 import React from "react";
 import ArticlesCard from "./articlesCard";
 import Image from "next/image";
+import { useFilter } from "@/contexts/FilterContext";
+import { projects } from "@/data/projects";
+import { FileSearch, RotateCcw } from "lucide-react";
 
 const mainArticle = {
+  category: "Articles de recherche",
   title: "Hackathon DHIS2 Harvest 2025 : L'Innovation Récompensée",
   coverImage: "/images/Artciles/DSHI2-HARVEST/winner 2nd place Cover.jpg",
   content: `Le Hackathon DHIS2 Harvest 2025 à Dakar s'est achevé sur une semaine inspirante d'innovation et de collaboration. Les participants ont plongé au cœur du système de santé sénégalais pour développer des solutions concrètes autour de la plateforme DHIS2, en relevant les défis de la collecte et de la sécurisation des données.
@@ -12,7 +16,7 @@ const mainArticle = {
   Accompagnés par des experts de l'APHRC, du Ministère de la Santé et d'autres institutions prestigieuses, les équipes ont transformé leurs idées en prototypes viables pour renforcer les systèmes de santé communautaires.
 
   Nous sommes particulièrement fiers d'annoncer que notre co-fondateur, Ibrahima Sory Sane, Expert en IA, et son équipe ont remporté la 2ème place de cette compétition prestigieuse. Une reconnaissance qui témoigne de l'excellence technique et de l'impact concret de nos solutions.`,
-  link: "https://www.linkedin.com/posts/data-science-without-borders_dhis2harvest-dhis2-dswb-ugcPost-7389327734260445184-YmRe?utm_source=share&utm_medium=member_desktop&rcm=ACoAADMxor0BeJtTq1cYwPK3mwMiPvTx1t_Uk6o",
+  link: "https://www.linkedin.com/posts/data-science-without-borders_dhis2harvest-dhis2-dswb-ugcPost-7389327734260445184-YmRe",
 };
 
 const galleryImages = [
@@ -31,6 +35,66 @@ const galleryImages = [
 ];
 
 export default function Articles() {
+  const { selectedCategory, searchQuery, resetFilters } = useFilter();
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const matchesCategory =
+    selectedCategory === "Tous" || selectedCategory === mainArticle.category;
+  const matchesSearch =
+    normalizedQuery === "" ||
+    mainArticle.title.toLowerCase().includes(normalizedQuery) ||
+    mainArticle.content.toLowerCase().includes(normalizedQuery);
+
+  const isVisible = matchesCategory && matchesSearch;
+
+  if (!isVisible) {
+    // Vérifie si un projet correspond déjà lorsque "Tous" est actif afin d'éviter un faux état vide
+    const hasMatchingProjects =
+      selectedCategory === "Tous" &&
+      projects.some(
+        (p) =>
+          normalizedQuery === "" ||
+          p.title.toLowerCase().includes(normalizedQuery) ||
+          p.subtitle.toLowerCase().includes(normalizedQuery) ||
+          (p.description?.toLowerCase().includes(normalizedQuery) ?? false)
+      );
+
+    if (
+      selectedCategory === "Articles de recherche" ||
+      (selectedCategory === "Tous" && !hasMatchingProjects)
+    ) {
+      return (
+        <section className="relative w-full px-4 py-12 md:py-20">
+          <div className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-8 md:p-12 text-center space-y-5">
+            <div className="mx-auto w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center">
+              <FileSearch className="w-7 h-7 text-cyan-400" />
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-xl md:text-2xl font-bold text-white font-geonova">
+                Aucun résultat trouvé
+              </h3>
+              <p className="text-sm md:text-base text-white/60">
+                {normalizedQuery
+                  ? `Aucun contenu ne correspond à « ${searchQuery.trim()} ».`
+                  : "Aucun article disponible pour cette sélection."}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-medium text-white transition-colors"
+            >
+              <RotateCcw className="w-4 h-4 text-cyan-400" />
+              Réinitialiser les filtres
+            </button>
+          </div>
+        </section>
+      );
+    }
+
+    return null;
+  }
+
   return (
     <section className="relative w-full px-4 py-16 md:py-24">
       <div className="mx-auto max-w-7xl">

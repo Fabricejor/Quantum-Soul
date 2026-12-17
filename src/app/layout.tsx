@@ -58,10 +58,10 @@ export const metadata: Metadata = {
       "Fusionnez votre entreprise avec l'intelligence artificielle. Solutions digitales intelligentes pour automatiser, intégrer et amplifier vos performances.",
     images: [
       {
-        url: "/images/logo & icons/QS ID Blanc Background Transparent.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "QuantumSoul Logo",
+        alt: "QuantumSoul — Solutions IA & Automatisation",
       },
     ],
   },
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     title: "QuantumSoul — Solutions IA & Automatisation",
     description:
       "Fusionnez votre entreprise avec l'intelligence artificielle.",
-    images: ["/images/logo & icons/QS ID Blanc Background Transparent.png"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -84,7 +84,8 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/images/logo%20&%20icons/Logo%20Q%20Blanc%20Icone.png",
+    icon: "/icon-192.png",
+    apple: "/icon-192.png",
   },
 };
 

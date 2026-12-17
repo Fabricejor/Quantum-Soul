@@ -1,19 +1,22 @@
 "use client";
 
 import React from "react";
-import { Send, X, Sparkles } from "lucide-react";
+import { Send, X, Sparkles, ThumbsUp, ThumbsDown, Copy, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useAiBotLogic } from "./ai-bot-logic";
+import { MarkdownMessage } from "./markdown-message";
 
 export default function AiBotDesign() {
   const [isMobile, setIsMobile] = React.useState(false);
+  const [copiedIdx, setCopiedIdx] = React.useState<number | null>(null);
+  const [feedback, setFeedback] = React.useState<Record<number, "up" | "down" | null>>({});
 
   React.useEffect(() => {
     setIsMobile(window.innerWidth < 768);
     const handleResize = () => setIsMobile(window.innerWidth < 768);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   // On récupère toute la logique depuis notre hook personnalisé
@@ -31,12 +34,31 @@ export default function AiBotDesign() {
     handleSend,
   } = useAiBotLogic();
 
-  // Déterminer quelle image afficher
+  const handleCopy = async (text: string, idx: number) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedIdx(idx);
+      window.setTimeout(() => {
+        setCopiedIdx((prev) => (prev === idx ? null : prev));
+      }, 2000);
+    } catch {
+      // Presse-papiers indisponible
+    }
+  };
+
+  const handleFeedback = (idx: number, vote: "up" | "down") => {
+    setFeedback((prev) => ({
+      ...prev,
+      [idx]: prev[idx] === vote ? null : vote,
+    }));
+  };
+
+  // Icône cohérente : loading pendant le traitement IA, writing pendant la saisie utilisateur
   let currentLogo = "/images/IA Animation/Qs AI Default.webp";
   if (isProcessing) {
-    currentLogo = "/images/IA Animation/Qs AI writing.webp";
-  } else if (isTyping) {
     currentLogo = "/images/IA Animation/Qs AI loading.webp";
+  } else if (isTyping) {
+    currentLogo = "/images/IA Animation/Qs AI writing.webp";
   }
 
   return (
@@ -74,15 +96,18 @@ export default function AiBotDesign() {
             >
               {/* Header Mobile */}
               <div className="flex items-center justify-between p-6 md:hidden">
-                <button className="text-white/50 hover:text-white">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg>
-                </button>
+                <div className="w-10" aria-hidden="true" />
                 <div className="flex items-center justify-center px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-white/10 backdrop-blur-md">
                   <span className="text-sm font-medium text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 flex items-center gap-2">
                     QuantumSoul AI <Sparkles size={14} className="text-purple-400" />
                   </span>
                 </div>
-                <button onClick={handleClose} className="p-2 text-white/50 hover:text-white" aria-label="Fermer le chatbot">
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="p-2 text-white/50 hover:text-white transition-colors"
+                  aria-label="Fermer le chatbot"
+                >
                   <X size={24} />
                 </button>
               </div>
@@ -95,7 +120,7 @@ export default function AiBotDesign() {
                       <div className="absolute inset-0 bg-blue-500/30 blur-2xl rounded-full" />
                       <Image src="/images/IA Animation/Qs AI Default.webp" alt="AI" fill sizes="128px" className="object-contain relative z-10 opacity-80" />
                     </div>
-                    <h2 className="text-2xl font-semibold text-white mb-2 font-geonova">Posez moi vos questions</h2>
+                    <h2 className="text-2xl font-semibold text-white mb-2 font-geonova">Posez-moi vos questions</h2>
                     <p className="text-white/40 text-sm max-w-[80%]">Je suis là pour répondre à vos questions et vous accompagner.</p>
                   </div>
                 )}
@@ -110,27 +135,73 @@ export default function AiBotDesign() {
                     {msg.role === "ai" && (
                       <div className="flex items-center gap-3 mb-3">
                         <div className="relative w-6 h-6 rounded-full overflow-hidden flex-shrink-0 bg-black/50 border border-white/10">
-                          <Image src="/images/IA Animation/Qs AI Default.webp" alt="AI" fill sizes="24px" className="object-cover" />
+                          <Image src="/images/IA Animation/Qs AI Default.webp" alt="QuantumSoul AI" fill sizes="24px" className="object-cover" />
                         </div>
                         <span className="text-xs font-medium text-white/50">QuantumSoul AI</span>
                       </div>
                     )}
 
                     <div
-                      className={`text-[15px] leading-relaxed break-words whitespace-pre-wrap ${msg.role === "user"
-                          ? "bg-white/10 backdrop-blur-xl border border-white/10 text-white px-5 py-3 rounded-3xl rounded-tr-sm shadow-[0_4px_24px_rgba(0,0,0,0.2)] max-w-[85%]"
-                          : "text-white/90 max-w-[95%] pl-9" // Le texte de l'IA n'a pas de bulle, juste du texte propre
+                      className={`text-[15px] leading-relaxed break-words ${msg.role === "user"
+                          ? "whitespace-pre-wrap bg-white/10 backdrop-blur-xl border border-white/10 text-white px-5 py-3 rounded-3xl rounded-tr-sm shadow-[0_4px_24px_rgba(0,0,0,0.2)] max-w-[85%]"
+                          : "text-white/90 max-w-[95%] pl-9"
                         }`}
                     >
-                      {msg.content}
+                      {msg.role === "ai" ? (
+                        <MarkdownMessage content={msg.content} />
+                      ) : (
+                        msg.content
+                      )}
                     </div>
 
-                    {/* Actions sous le message IA (Like, Copy, etc.) */}
-                    {msg.role === "ai" && (
-                      <div className="flex items-center gap-4 mt-4 pl-9 text-white/30">
-                        <button className="hover:text-white/80 transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" /></svg></button>
-                        <button className="hover:text-white/80 transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3" /></svg></button>
-                        <button className="hover:text-white/80 transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg></button>
+                    {/* Actions câblées sous les messages IA */}
+                    {msg.role === "ai" && !msg.isError && (
+                      <div className="flex items-center gap-4 mt-3 pl-9 text-white/35">
+                        <button
+                          type="button"
+                          onClick={() => handleFeedback(idx, "up")}
+                          aria-label="Réponse utile"
+                          aria-pressed={feedback[idx] === "up"}
+                          className={`transition-colors ${
+                            feedback[idx] === "up"
+                              ? "text-cyan-400"
+                              : "hover:text-white/80"
+                          }`}
+                        >
+                          <ThumbsUp className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleFeedback(idx, "down")}
+                          aria-label="Réponse peu utile"
+                          aria-pressed={feedback[idx] === "down"}
+                          className={`transition-colors ${
+                            feedback[idx] === "down"
+                              ? "text-pink-400"
+                              : "hover:text-white/80"
+                          }`}
+                        >
+                          <ThumbsDown className="w-4 h-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(msg.content, idx)}
+                          aria-label={copiedIdx === idx ? "Message copié" : "Copier la réponse"}
+                          className={`inline-flex items-center gap-1 text-xs transition-colors ${
+                            copiedIdx === idx
+                              ? "text-cyan-400"
+                              : "hover:text-white/80"
+                          }`}
+                        >
+                          {copiedIdx === idx ? (
+                            <>
+                              <Check className="w-4 h-4" />
+                              <span>Copié</span>
+                            </>
+                          ) : (
+                            <Copy className="w-4 h-4" />
+                          )}
+                        </button>
                       </div>
                     )}
                   </motion.div>
@@ -161,7 +232,7 @@ export default function AiBotDesign() {
             animate={{
               width: isOpen ? "100%" : "4rem",
               maxWidth: isOpen ? "100%" : "4rem",
-              borderRadius: isOpen ? 9999 : 9999,
+              borderRadius: 9999,
             }}
             transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
             className={`relative flex items-center overflow-hidden mx-auto ${isOpen
@@ -177,7 +248,9 @@ export default function AiBotDesign() {
             <div className="relative flex h-full w-full items-center px-2 z-10">
               {/* Bouton Logo / Orb */}
               <motion.button
+                type="button"
                 layout
+                aria-label={isOpen ? "Réduire le chatbot" : "Ouvrir le chatbot"}
                 className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full overflow-hidden"
                 animate={{
                   rotate: isProcessing ? [0, 360] : isTyping ? [0, 360] : isOpen ? 360 : 0,
@@ -221,7 +294,7 @@ export default function AiBotDesign() {
                     <div className="relative w-full h-full flex items-center">
                       {!inputValue && !isProcessing && (
                         <span className="absolute left-0 text-white/40 pointer-events-none text-[15px] font-light">
-                          Posez moi vos questions<span className="animate-pulse">|</span>
+                          Posez-moi vos questions<span className="animate-pulse">|</span>
                         </span>
                       )}
                       <input
@@ -241,7 +314,7 @@ export default function AiBotDesign() {
                       type="button"
                       onClick={handleClose}
                       aria-label="Fermer le chatbot"
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/40 hover:text-white hover:bg-white/10 transition-colors hidden md:flex"
+                      className="hidden md:flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/40 hover:text-white hover:bg-white/10 transition-colors"
                     >
                       <X size={18} />
                     </button>

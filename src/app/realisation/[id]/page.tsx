@@ -1,23 +1,62 @@
-"use client";
-
 import React from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { notFound } from "next/navigation";
+import { ArrowRight, ArrowLeft } from "lucide-react";
 import { projects } from "@/data/projects";
 import { SparklesCore } from "@/components/ui/effects/sparkles";
 
-export default function ProjectPage() {
-  const params = useParams();
-  const project = projects.find((p) => p.id === params.id);
+type ProjectPageProps = {
+  params: Promise<{ id: string }>;
+};
+
+export function generateStaticParams() {
+  return projects.map((project) => ({
+    id: project.id,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProjectPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const project = projects.find((p) => p.id === id);
 
   if (!project) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-white">
-        Projet non trouvé
-      </div>
-    );
+    return {
+      title: "Projet non trouvé",
+    };
+  }
+
+  return {
+    title: project.title,
+    description: project.subtitle,
+    openGraph: {
+      title: `${project.title} | QuantumSoul`,
+      description: project.subtitle,
+      images: [
+        {
+          url: project.coverImage,
+          alt: project.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} | QuantumSoul`,
+      description: project.subtitle,
+      images: [project.coverImage],
+    },
+  };
+}
+
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { id } = await params;
+  const project = projects.find((p) => p.id === id);
+
+  if (!project) {
+    notFound();
   }
 
   return (
@@ -70,7 +109,7 @@ export default function ProjectPage() {
               <h2 className="text-xl md:text-2xl text-white/60 font-light">
                 {project.subtitle}
               </h2>
-              
+
               <div className="prose prose-invert max-w-none">
                 <p className="text-lg text-white/80 leading-relaxed whitespace-pre-line">
                   {project.description}
@@ -99,11 +138,11 @@ export default function ProjectPage() {
             <h3 className="text-xl font-bold text-white mb-6 border-l-4 border-blue-500 pl-4">
               Galerie du projet
             </h3>
-            
+
             {project.gallery && project.gallery.map((img, index) => (
               <div
                 key={index}
-                className="group relative rounded-2xl overflow-hidden border border-white/10 bg-white/5 cursor-pointer"
+                className="group relative rounded-2xl overflow-hidden border border-white/10 bg-white/5"
               >
                 <div className="relative aspect-[4/3] w-full">
                   <Image
@@ -114,7 +153,7 @@ export default function ProjectPage() {
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  
+
                   <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                     <p className="text-xs text-white/90 font-medium">
                       {img.description}
