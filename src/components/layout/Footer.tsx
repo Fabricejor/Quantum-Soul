@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react'
-import { ArrowRight, Twitter, Linkedin, Instagram, Github } from 'lucide-react';
+import { ArrowRight, Github, Globe } from 'lucide-react';
 import Limitation from './Limitation';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
@@ -25,11 +25,22 @@ export default function Footer() {
         { name: "Sécurité", href: "#" },
     ];
 
-    const socialLinks = [
-        { icon: Twitter, href: "#" },
-        { icon: Linkedin, href: "#" },
-        { icon: Github, href: "#" },
-        { icon: Instagram, href: "#" },
+    const externalLinks = [
+        {
+            name: "GitHub QuantumSoul",
+            href: "https://github.com/Fabricejor-s-Compagny-Dev",
+            icon: Github,
+        },
+        {
+            name: "Portfolio Fabrice",
+            href: "https://fabricejor-dev-portfolio.vercel.app/",
+            icon: Globe,
+        },
+        {
+            name: "Portfolio Ibrahima",
+            href: "https://ibrahimasane.vercel.app/",
+            icon: Globe,
+        },
     ];
 
     return (
@@ -118,16 +129,19 @@ export default function Footer() {
 
                         {/* Social & Legal */}
                         <div className="flex flex-col items-center gap-8 w-full">
-                            {/* Social Icons */}
-                            <div className="flex items-center gap-6">
-                                {socialLinks.map((social, index) => (
+                            {/* GitHub & Portfolios */}
+                            <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+                                {externalLinks.map((item) => (
                                     <a
-                                        key={index}
-                                        href={social.href}
-                                        aria-label={`Suivez-nous sur ${social.icon.displayName || 'réseau social'}`}
-                                        className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 hover:scale-110 transition-all duration-300"
+                                        key={item.href}
+                                        href={item.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={item.name}
+                                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs md:text-sm text-white/70 hover:text-white hover:bg-white/10 hover:border-cyan-400/40 hover:scale-105 transition-all duration-300"
                                     >
-                                        <social.icon className="w-5 h-5" />
+                                        <item.icon className="w-4 h-4 text-cyan-400" />
+                                        <span>{item.name}</span>
                                     </a>
                                 ))}
                             </div>

@@ -10,37 +10,37 @@ const testimonials = [
     name: "Alexandre D.",
     username: "@alex_tech",
     body: "QuantumSoul a transformé notre approche du développement. L'intégration de l'IA est transparente et incroyablement puissante.",
-    img: "/images/avatarGroup/avatar1.jpg",
+    img: "/images/avatarGroup/avatar1.webp",
   },
   {
     name: "Sarah M.",
     username: "@sarah_design",
     body: "Le design system est d'une cohérence absolue. C'est un gain de temps phénoménal pour nos équipes créatives.",
-    img: "/images/avatarGroup/avatar10.jpg",
+    img: "/images/avatarGroup/avatar10.webp",
   },
   {
     name: "Thomas R.",
     username: "@tom_dev",
     body: "J'étais sceptique au début, mais les performances sont au rendez-vous. Une fluidité exemplaire.",
-    img: "/images/avatarGroup/avatar1.jpg",
+    img: "/images/avatarGroup/avatar1.webp",
   },
   {
     name: "Marie L.",
     username: "@marie_pm",
     body: "La vision symbiotique humain-machine prend tout son sens ici. Un outil indispensable pour le futur.",
-    img: "/images/avatarGroup/avatar10.jpg",
+    img: "/images/avatarGroup/avatar10.webp",
   },
   {
     name: "Kevin B.",
     username: "@kev_data",
     body: "Les pipelines de données sont robustes. Nous avons réduit nos temps de traitement de 40%.",
-    img: "/images/avatarGroup/avatar1.jpg",
+    img: "/images/avatarGroup/avatar1.webp",
   },
   {
     name: "Laura P.",
     username: "@laura_ux",
     body: "L'expérience utilisateur est au cœur du produit. C'est intuitif, beau et efficace.",
-    img: "/images/avatarGroup/avatar10.jpg",
+    img: "/images/avatarGroup/avatar10.webp",
   },
 ];
 

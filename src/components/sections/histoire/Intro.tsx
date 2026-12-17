@@ -21,9 +21,10 @@ export default function Intro() {
             className="w-full lg:w-[55%] lg:float-right lg:ml-12 mb-8 lg:mb-4 relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-white/5 shadow-2xl shadow-blue-900/20 group"
           >
             <Image
-              src="/images/Mockup web ai .png"
+              src="/images/Mockup web ai .webp"
               alt="QuantumSoul Interface AI"
               fill
+              sizes="(max-width: 1024px) 100vw, 55vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             {/* Overlay futuriste */}

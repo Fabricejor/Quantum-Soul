@@ -2,7 +2,10 @@
 
 import { useState, useRef, useEffect } from "react";
 
-export type Message = { role: "user" | "ai"; content: string };
+export type Message = { role: "user" | "ai"; content: string; isError?: boolean };
+
+const MAX_CLIENT_MESSAGE_LENGTH = 1000;
+const MAX_HISTORY_TO_SEND = 20;
 
 export function useAiBotLogic() {
   const [isOpen, setIsOpen] = useState(false);
@@ -49,10 +52,27 @@ export function useAiBotLogic() {
 
   const handleSend = async (e?: React.FormEvent) => {
     e?.preventDefault();
-    if (!inputValue.trim() || isProcessing) return;
+    const trimmed = inputValue.trim();
+    if (!trimmed || isProcessing) return;
 
-    const userMessage = inputValue;
+    if (trimmed.length > MAX_CLIENT_MESSAGE_LENGTH) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "ai",
+          content: `Votre message est trop long (${MAX_CLIENT_MESSAGE_LENGTH} caractères maximum).`,
+          isError: true,
+        },
+      ]);
+      return;
+    }
+
+    const userMessage = trimmed;
     const newMessages = [...messages, { role: "user" as const, content: userMessage }];
+    const payloadMessages = newMessages
+      .filter((msg) => !msg.isError)
+      .slice(-MAX_HISTORY_TO_SEND)
+      .map(({ role, content }) => ({ role, content }));
 
     setMessages(newMessages);
     setInputValue("");
@@ -62,14 +82,13 @@ export function useAiBotLogic() {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: newMessages }),
+        body: JSON.stringify({ messages: payloadMessages }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        console.error("Erreur API retournée:", data);
-        throw new Error(data.details || data.error || "Erreur lors de la communication avec l'API");
+        throw new Error(data.error || "Une erreur est survenue. Veuillez réessayer.");
       }
 
       setMessages((prev) => [
@@ -80,13 +99,16 @@ export function useAiBotLogic() {
         },
       ]);
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : "Une erreur est survenue. Veuillez vérifier la console.";
-      console.error("Erreur lors de l'envoi:", error);
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : "Une erreur est survenue. Veuillez réessayer.";
       setMessages((prev) => [
         ...prev,
         {
           role: "ai",
-          content: `Erreur: ${errorMessage}`,
+          content: errorMessage,
+          isError: true,
         },
       ]);
     } finally {

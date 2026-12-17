@@ -32,11 +32,11 @@ export default function AiBotDesign() {
   } = useAiBotLogic();
 
   // Déterminer quelle image afficher
-  let currentLogo = "/images/IA Animation/Qs AI Default.png";
+  let currentLogo = "/images/IA Animation/Qs AI Default.webp";
   if (isProcessing) {
-    currentLogo = "/images/IA Animation/Qs AI writing.png";
+    currentLogo = "/images/IA Animation/Qs AI writing.webp";
   } else if (isTyping) {
-    currentLogo = "/images/IA Animation/Qs AI loading.png";
+    currentLogo = "/images/IA Animation/Qs AI loading.webp";
   }
 
   return (
@@ -93,7 +93,7 @@ export default function AiBotDesign() {
                   <div className="flex-1 flex flex-col items-center justify-center text-center md:hidden">
                     <div className="relative w-32 h-32 mb-8">
                       <div className="absolute inset-0 bg-blue-500/30 blur-2xl rounded-full" />
-                      <Image src="/images/IA Animation/Qs AI Default.png" alt="AI" fill sizes="128px" className="object-contain relative z-10 opacity-80" />
+                      <Image src="/images/IA Animation/Qs AI Default.webp" alt="AI" fill sizes="128px" className="object-contain relative z-10 opacity-80" />
                     </div>
                     <h2 className="text-2xl font-semibold text-white mb-2 font-geonova">Posez moi vos questions</h2>
                     <p className="text-white/40 text-sm max-w-[80%]">Je suis là pour répondre à vos questions et vous accompagner.</p>
@@ -110,7 +110,7 @@ export default function AiBotDesign() {
                     {msg.role === "ai" && (
                       <div className="flex items-center gap-3 mb-3">
                         <div className="relative w-6 h-6 rounded-full overflow-hidden flex-shrink-0 bg-black/50 border border-white/10">
-                          <Image src="/images/IA Animation/Qs AI Default.png" alt="AI" fill sizes="24px" className="object-cover" />
+                          <Image src="/images/IA Animation/Qs AI Default.webp" alt="AI" fill sizes="24px" className="object-cover" />
                         </div>
                         <span className="text-xs font-medium text-white/50">QuantumSoul AI</span>
                       </div>
@@ -229,6 +229,7 @@ export default function AiBotDesign() {
                         type="text"
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
+                        maxLength={1000}
                         disabled={isProcessing}
                         aria-label="Posez vos questions à l'IA"
                         className="h-full w-full bg-transparent text-[15px] text-white focus:outline-none disabled:opacity-50 relative z-10"

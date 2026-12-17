@@ -3,6 +3,7 @@
 import React from "react";
 import { GlowingEffect } from "@/components/ui/effects/glowing-effect";
 import { HoverBorderGradient } from "@/components/ui/effects/hover-border-gradient";
+import { SectionVideoIcon } from "@/components/ui/effects/section-video-icon";
 import { Cloud, GitBranch, Cpu, MessageSquare } from "lucide-react";
 
 export default function Showcase() {
@@ -29,29 +30,6 @@ export default function Showcase() {
     },
   ];
 
-  const videoRef = React.useRef<HTMLDivElement | null>(null);
-  const [isVideoVisible, setIsVideoVisible] = React.useState(false);
-
-  React.useEffect(() => {
-    if (!videoRef.current) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVideoVisible(true);
-            observer.disconnect();
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(videoRef.current);
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section aria-label="Showcase technologique" className="py-12 md:py-24 relative overflow-hidden min-h-screen flex flex-col items-center justify-center">
 
@@ -64,22 +42,12 @@ export default function Showcase() {
               as="div"
               highlightColor="#00E5FF"
             >
-              <div
-                ref={videoRef}
+              <SectionVideoIcon
+                webmSrc="/video/icon-showcase.webm"
+                mp4Src="/video/icon-showcase.mp4"
+                posterSrc="/video/icon-showcase-poster.webp"
                 className="w-16 h-16 md:w-20 md:h-20 relative rounded-2xl overflow-hidden shadow-lg"
-              >
-                {isVideoVisible && (
-                  <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                  >
-                    <source src="/video/abstract video qs -home section 3-4.mp4" type="video/mp4" />
-                  </video>
-                )}
-              </div>
+              />
             </HoverBorderGradient>
           </div>
           <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white font-geonova">

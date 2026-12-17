@@ -9,6 +9,17 @@ import { useRouter } from "next/navigation";
 export default function Projects() {
   const { selectedCategory, searchQuery } = useFilter();
   const router = useRouter();
+
+  React.useEffect(() => {
+    if (window.location.hash === "#projets") {
+      const timer = setTimeout(() => {
+        document
+          .getElementById("projets")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, []);
   
   // Filtrer les projets selon la catégorie sélectionnée et la recherche
   const filteredProjects = projects.filter((project) => {
@@ -26,7 +37,7 @@ export default function Projects() {
   }
 
   return (
-    <section className="relative w-full px-4 py-8 md:py-16">
+    <section id="projets" className="relative w-full px-4 py-8 md:py-16 scroll-mt-24">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredProjects.map((project) => (

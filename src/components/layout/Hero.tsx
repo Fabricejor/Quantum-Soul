@@ -7,6 +7,12 @@ import { ImpossibleCubeScene } from '@/components/ui/3d-models/impossible-cube'
 import { GlassButton } from '@/components/ui/button/apple-tahoe-liquid-glass-button'
 
 export default function Hero() {
+  const handleDiscoverClick = () => {
+    document
+      .getElementById("nos-solutions")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <section aria-label="Présentation QuantumSoul" className="relative w-full min-h-screen overflow-hidden bg-background flex items-center">
       <BeamsBackground>
@@ -52,27 +58,28 @@ export default function Hero() {
 
             {/* Boutons CTA */}
             <div className="flex flex-row gap-4 pt-4 md:pt-6 w-full justify-center md:justify-start">
-              {/* Bouton Principal - Liquid Glass Blue */}
-              <Link href="/solutions">
+              {/* Bouton Principal - Nos réalisations */}
+              <Link href="/realisation">
                 <GlassButton
-                  aria-label="Découvrir nos solutions"
+                  type="button"
+                  aria-label="Découvrir nos réalisations"
                   className="text-white text-xs md:text-base font-semibold group"
                 >
-                  Nos solutions
+                  Nos réalisations
                   <svg aria-hidden="true" className="w-3 h-3 md:w-4 md:h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
                 </GlassButton>
               </Link>
 
-              {/* Bouton Secondaire - Liquid Glass Light */}
-              <Link href="/demo">
-                <GlassButton
-                  aria-label="Voir la démo"
-                  className="text-white text-xs md:text-base font-medium group"
-                >
-                  Démo
-                  <svg aria-hidden="true" className="w-3 h-3 md:w-4 md:h-4 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                </GlassButton>
-              </Link>
+              {/* Bouton Secondaire - Scroll fluide vers Nos Solutions */}
+              <GlassButton
+                type="button"
+                onClick={handleDiscoverClick}
+                aria-label="Découvrir nos solutions"
+                className="text-white text-xs md:text-base font-medium group"
+              >
+                Découvrir
+                <svg aria-hidden="true" className="w-3 h-3 md:w-4 md:h-4 transition-transform duration-300 group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+              </GlassButton>
             </div>
 
           </div>

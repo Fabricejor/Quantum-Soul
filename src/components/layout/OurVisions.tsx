@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring, MotionValue } from "framer-motion";
 import { HoverBorderGradient } from "@/components/ui/effects/hover-border-gradient";
+import { SectionVideoIcon } from "@/components/ui/effects/section-video-icon";
 import { User, Brain, Lightbulb, Zap } from "lucide-react";
 
 const checkpoints = [
@@ -30,8 +31,6 @@ const checkpoints = [
 
 export default function OurVisions() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLDivElement>(null);
-  const [isVideoVisible, setIsVideoVisible] = React.useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -43,26 +42,6 @@ export default function OurVisions() {
     damping: 30,
     restDelta: 0.001,
   });
-
-  React.useEffect(() => {
-    if (!videoRef.current) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVideoVisible(true);
-            observer.disconnect();
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(videoRef.current);
-
-    return () => observer.disconnect();
-  }, []);
 
   return (
     // Height adjusted for mobile to be less tall if needed, but keeping 300vh for scroll length is fine
@@ -79,22 +58,12 @@ export default function OurVisions() {
               as="div"
               highlightColor="#00E5FF"
             >
-              <div
-                ref={videoRef}
+              <SectionVideoIcon
+                webmSrc="/video/icon-visions.webm"
+                mp4Src="/video/icon-visions.mp4"
+                posterSrc="/video/icon-visions-poster.webp"
                 className="w-16 h-16 md:w-24 md:h-24 relative rounded-xl overflow-hidden shadow-[0_0_30px_rgba(0,229,255,0.3)]"
-              >
-                {isVideoVisible && (
-                  <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                  >
-                    <source src="/video/abstract video QS.mp4" type="video/mp4" />
-                  </video>
-                )}
-              </div>
+              />
             </HoverBorderGradient>
 
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white font-geonova max-w-4xl leading-tight text-justify">
@@ -248,17 +217,16 @@ function CheckpointMobile({
 
         {/* Content */}
         <div className="flex items-center gap-4">
-            <div className="relative shrink-0">
+            <motion.div
+                className="relative shrink-0"
+                style={{ color: iconColor }}
+            >
                 <motion.div
                     className="absolute inset-0 blur-md opacity-50"
                     style={{ backgroundColor: iconColor }}
                 />
-                <point.icon className="w-6 h-6 relative z-10" style={{ color: iconColor.get() }} /> 
-                {/* Note: direct style usage for color from motion value might need Motion component or hook state, 
-                    but lucide icons accept color prop. For motion value update, easiest is styling parent or using motion.svg if needed.
-                    Here relying on CSS variable or parent color might be safer, but let's try standard motion style.
-                 */}
-            </div>
+                <point.icon className="w-6 h-6 relative z-10" />
+            </motion.div>
             <span className="text-lg font-bold font-geonova tracking-wider uppercase text-white">{point.label}</span>
         </div>
       </motion.div>

@@ -3,6 +3,7 @@
 import React from "react";
 import { GlowingEffect } from "@/components/ui/effects/glowing-effect";
 import { HoverBorderGradient } from "@/components/ui/effects/hover-border-gradient";
+import { SectionVideoIcon } from "@/components/ui/effects/section-video-icon";
 import { Bot, ChartBar, Workflow, Network } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -31,31 +32,8 @@ export default function OurSolutions() {
     },
   ];
 
-  const videoRef = React.useRef<HTMLDivElement | null>(null);
-  const [isVideoVisible, setIsVideoVisible] = React.useState(false);
-
-  React.useEffect(() => {
-    if (!videoRef.current) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVideoVisible(true);
-            observer.disconnect();
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(videoRef.current);
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section aria-label="Nos solutions IA et automatisation" className="py-12 md:py-24 relative overflow-hidden">
+    <section id="nos-solutions" aria-label="Nos solutions IA et automatisation" className="py-12 md:py-24 relative overflow-hidden scroll-mt-24">
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-10 md:mb-16 space-y-4">
@@ -66,22 +44,12 @@ export default function OurSolutions() {
               as="div"
               highlightColor="#00E5FF"
             >
-              <div
-                ref={videoRef}
+              <SectionVideoIcon
+                webmSrc="/video/icon-solutions.webm"
+                mp4Src="/video/icon-solutions.mp4"
+                posterSrc="/video/icon-solutions-poster.webp"
                 className="w-16 h-16 md:w-20 md:h-20 relative rounded-2xl overflow-hidden"
-              >
-                {isVideoVisible && (
-                  <video
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="w-full h-full object-cover"
-                  >
-                    <source src="/video/fuse abstract video qs icone.mp4" type="video/mp4" />
-                  </video>
-                )}
-              </div>
+              />
             </HoverBorderGradient>
           </div>
           <h3 className="text-xs md:text-sm font-medium text-white/60 uppercase tracking-wider">

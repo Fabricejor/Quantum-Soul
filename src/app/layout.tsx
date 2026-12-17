@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ClientLayout from "@/components/layout/ClientLayout";
 import AiBotDesign from "@/components/ai-bot/ai-bot-design";
+import { LiquidGlassFilter } from "@/components/ui/button/apple-tahoe-liquid-glass-button";
 
 const geonova = localFont({
   src: "../../public/fonts/geonova-variable.ttf",
@@ -93,10 +94,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" className="dark">
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${geonova.variable} antialiased`}
       >
+        <LiquidGlassFilter />
         <ClientLayout>
           <Navbar />
           {children}

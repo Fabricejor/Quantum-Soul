@@ -55,6 +55,7 @@ export default function ProjectPage() {
                 src={project.coverImage}
                 alt={project.title}
                 fill
+                sizes="(max-width: 1024px) 100vw, 75vw"
                 className="object-cover"
                 priority
               />
@@ -109,6 +110,7 @@ export default function ProjectPage() {
                     src={img.src}
                     alt={img.description}
                     fill
+                    sizes="(max-width: 1024px) 100vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

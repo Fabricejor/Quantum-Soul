@@ -48,8 +48,9 @@ export default function NotFound() {
 
         {/* Home Link Button */}
         <div className="mt-4">
-          <Link href="/" passHref legacyBehavior>
-            <GlassButton 
+          <Link href="/">
+            <GlassButton
+              type="button"
               glassColor="rgba(255, 255, 255, 0.08)"
               className="text-white hover:text-[#00E5FF] transition-all duration-300 font-medium px-8"
             >

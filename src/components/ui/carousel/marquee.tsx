@@ -6,6 +6,8 @@ interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
   pauseOnHover?: boolean
   direction?: "left" | "right"
   speed?: number
+  repeat?: number
+  fadeEdges?: boolean
 }
 
 export function Marquee({
@@ -13,32 +15,41 @@ export function Marquee({
   pauseOnHover = false,
   direction = "left",
   speed = 30,
+  repeat = 4,
+  fadeEdges = true,
   className,
+  style,
   ...props
 }: MarqueeProps) {
   return (
-    <div 
+    <div
       className={cn(
-        "w-full overflow-hidden sm:mt-24 mt-10 z-10",
+        "group relative flex w-full overflow-hidden [--gap:0px] [gap:var(--gap)] z-10",
+        fadeEdges &&
+          "[mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]",
         className
-      )} 
+      )}
+      style={
+        {
+          "--duration": `${speed}s`,
+          ...style,
+        } as React.CSSProperties
+      }
       {...props}
     >
-      <div className="relative flex max-w-[90vw] overflow-hidden py-5">
-        <div 
+      {Array.from({ length: repeat }, (_, i) => (
+        <div
+          key={i}
+          aria-hidden={i > 0 ? true : undefined}
           className={cn(
-            "flex w-max animate-marquee",
-            pauseOnHover && "hover:[animation-play-state:paused]",
-            direction === "right" && "animate-marquee-reverse"
+            "flex shrink-0 items-center justify-around [gap:var(--gap)] will-change-transform",
+            direction === "right" ? "animate-marquee-reverse" : "animate-marquee",
+            pauseOnHover && "group-hover:[animation-play-state:paused]"
           )}
-          style={{ "--duration": `${speed}s` } as React.CSSProperties}
         >
           {children}
-          {children}
-          {children}
-          {children}
         </div>
-      </div>
+      ))}
     </div>
   )
 }

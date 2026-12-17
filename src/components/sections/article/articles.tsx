@@ -17,7 +17,7 @@ const mainArticle = {
 
 const galleryImages = [
   {
-    src: "/images/Artciles/DSHI2-HARVEST/DHSI2-Harvest.jpg",
+    src: "/images/Artciles/DSHI2-HARVEST/DHSI2-Harvest.webp",
     description: "Collaboration intensive durant le hackathon",
   },
   {
@@ -25,7 +25,7 @@ const galleryImages = [
     description: "Présentation des solutions innovantes",
   },
   {
-    src: "/images/Artciles/DSHI2-HARVEST/DHSI2-Harvest 3.jpg",
+    src: "/images/Artciles/DSHI2-HARVEST/DHSI2-Harvest 3.webp",
     description: "L'équipe au complet après la remise des prix",
   },
 ];
@@ -60,6 +60,7 @@ export default function Articles() {
                     src={img.src}
                     alt={img.description}
                     fill
+                    sizes="(max-width: 1024px) 100vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

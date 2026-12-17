@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 
@@ -12,7 +13,7 @@ export default function StudyCase() {
         {
             title: "Refonte pour Nebula Corp",
             description: "Une nouvelle identité visuelle et une expérience utilisateur optimisée.",
-            img: "/images/Mockup web ai .png",
+            img: "/images/Mockup web ai .webp",
             span: "md:col-span-2",
             textOnly: false,
         },
@@ -26,7 +27,7 @@ export default function StudyCase() {
         {
             title: "E-commerce Platform",
             description: "Plateforme e-commerce sur mesure.",
-            img: "/images/Mockup e-commerce-2.png",
+            img: "/images/Mockup e-commerce-2.webp",
             span: "md:col-span-1",
             textOnly: false,
         },
@@ -43,7 +44,7 @@ export default function StudyCase() {
         {
             title: "Mobile App Redesign",
             description: "Modernisation de l'application mobile pour une meilleure expérience.",
-            img: "/images/Mockup mobile.png",
+            img: "/images/Mockup mobile.webp",
             span: "md:col-span-1",
             textOnly: false,
         },
@@ -133,13 +134,16 @@ export default function StudyCase() {
                 </div>
 
                 <div className="flex justify-center mt-12 md:mt-16">
-                    <GlassButton
-                        aria-label="Voir plus de projets"
-                        className="text-white text-xs md:text-base font-semibold group"
-                    >
-                        Voir plus de projets
-                        <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                    </GlassButton>
+                    <Link href="/realisation#projets">
+                        <GlassButton
+                            type="button"
+                            aria-label="Voir plus de projets"
+                            className="text-white text-xs md:text-base font-semibold group"
+                        >
+                            Voir plus de projets
+                            <svg aria-hidden="true" className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+                        </GlassButton>
+                    </Link>
                 </div>
             </div>
         </section>

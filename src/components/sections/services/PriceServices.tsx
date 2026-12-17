@@ -25,8 +25,19 @@ Button.displayName = "Button";
 
 // --- COMPOSANT PRINCIPAL ---
 export default function PriceServices() {
+  React.useEffect(() => {
+    if (window.location.hash === "#tarifs") {
+      const timer = setTimeout(() => {
+        document
+          .getElementById("tarifs")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
   return (
-    <section className="relative w-full py-24 md:py-32 overflow-hidden z-10">
+    <section id="tarifs" className="relative w-full py-24 md:py-32 overflow-hidden z-10 scroll-mt-24">
       <div className="container mx-auto px-4 md:px-8 max-w-7xl">
         
         {/* En-tête de la section */}

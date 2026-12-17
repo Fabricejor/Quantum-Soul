@@ -146,26 +146,30 @@ export default function CircuitServices() {
           {nodes.map((node) => {
             const Icon = node.icon;
             return (
-              <motion.div
+              <div
                 key={`node-${node.id}`}
-                className="absolute z-10 flex flex-col items-center gap-2"
-                style={{ left: node.x, top: node.y, x: '-50%', y: '-50%' }}
-                animate={{ y: ["-10%", "10%", "-10%"] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: node.delay
-                }}
+                className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+                style={{ left: node.x, top: node.y }}
               >
-                <div className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-[#0D0D0D] border border-white/10 rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.5)] hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(0,229,255,0.3)] transition-all duration-300 group cursor-pointer">
-                  <Icon className="w-5 h-5 md:w-7 md:h-7 text-white/60 group-hover:text-cyan-400 transition-colors" />
-                </div>
-                {/* Label (caché sur très petits écrans pour éviter la surcharge) */}
-                <span className="hidden sm:block text-xs md:text-sm text-white/50 font-medium tracking-wider uppercase">
-                  {node.label}
-                </span>
-              </motion.div>
+                <motion.div
+                  className="flex flex-col items-center gap-2"
+                  animate={{ y: [-6, 6, -6] }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: node.delay
+                  }}
+                >
+                  <div className="flex items-center justify-center w-12 h-12 md:w-16 md:h-16 bg-[#0D0D0D] border border-white/10 rounded-2xl shadow-[0_0_15px_rgba(0,0,0,0.5)] hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(0,229,255,0.3)] transition-all duration-300 group cursor-pointer">
+                    <Icon className="w-5 h-5 md:w-7 md:h-7 text-white/60 group-hover:text-cyan-400 transition-colors" />
+                  </div>
+                  {/* Label (caché sur très petits écrans pour éviter la surcharge) */}
+                  <span className="hidden sm:block text-xs md:text-sm text-white/50 font-medium tracking-wider uppercase">
+                    {node.label}
+                  </span>
+                </motion.div>
+              </div>
             );
           })}
         </div>

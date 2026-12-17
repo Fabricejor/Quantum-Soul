@@ -81,8 +81,9 @@ export default function NotreTeam() {
 
     const isActive = (index: number) => index === active;
 
-    const randomRotate = () => {
-        return Math.floor(Math.random() * 21) - 10;
+    const cardRotations = [-8, 6, -5, 8, -4];
+    const getCardRotation = (index: number) => {
+        return cardRotations[index % cardRotations.length];
     };
 
     return (
@@ -110,13 +111,13 @@ export default function NotreTeam() {
                                             opacity: 0,
                                             scale: 0.9,
                                             z: -100,
-                                            rotate: randomRotate(),
+                                            rotate: getCardRotation(index),
                                         }}
                                         animate={{
                                             opacity: isActive(index) ? 1 : 0.7,
                                             scale: isActive(index) ? 1 : 0.9,
                                             z: isActive(index) ? 0 : -100,
-                                            rotate: isActive(index) ? 0 : randomRotate(),
+                                            rotate: isActive(index) ? 0 : getCardRotation(index),
                                             zIndex: isActive(index)
                                                 ? 999
                                                 : teamMembers.length + 2 - index,
@@ -126,7 +127,7 @@ export default function NotreTeam() {
                                             opacity: 0,
                                             scale: 0.9,
                                             z: 100,
-                                            rotate: randomRotate(),
+                                            rotate: getCardRotation(index),
                                         }}
                                         transition={{
                                             duration: 0.4,
@@ -144,6 +145,7 @@ export default function NotreTeam() {
                                                     src={member.src}
                                                     alt={member.name}
                                                     fill
+                                                    sizes="260px"
                                                     draggable={false}
                                                     className="object-cover object-center scale-100 group-hover:scale-105 transition-transform duration-500"
                                                 />

@@ -16,9 +16,10 @@ export default function HistoireTimeline() {
           <div className="w-full">
             <div className="relative aspect-video rounded-lg overflow-hidden border border-neutral-200 dark:border-neutral-700 shadow-lg">
               <Image
-                src="/images/Mockup 12.png"
+                src="/images/Mockup 12.webp"
                 alt="Concept initial"
                 fill
+                sizes="(max-width: 768px) 100vw, 60vw"
                 className="object-cover"
               />
             </div>
@@ -36,9 +37,10 @@ export default function HistoireTimeline() {
           <div className="w-full">
             <div className="relative aspect-video rounded-lg overflow-hidden border border-neutral-200 dark:border-neutral-700 shadow-lg">
               <Image
-                src="/images/Mockup web app e-commerce.png"
+                src="/images/Mockup web app e-commerce.webp"
                 alt="Prototypes"
                 fill
+                sizes="(max-width: 768px) 100vw, 60vw"
                 className="object-cover"
               />
             </div>
@@ -56,9 +58,10 @@ export default function HistoireTimeline() {
           <div className="w-full">
             <div className="relative aspect-video rounded-lg overflow-hidden border border-neutral-200 dark:border-neutral-700 shadow-lg">
               <Image
-                src="/images/Mockup Ribbon 10 (1).png"
+                src="/images/Mockup Ribbon 10 (1).webp"
                 alt="Lancement officiel"
                 fill
+                sizes="(max-width: 768px) 100vw, 60vw"
                 className="object-cover"
               />
             </div>
@@ -76,9 +79,10 @@ export default function HistoireTimeline() {
           <div className="w-full">
             <div className="relative aspect-video rounded-lg overflow-hidden border border-neutral-200 dark:border-neutral-700 shadow-lg">
               <Image
-                src="/images/Mockup web ai .png"
+                src="/images/Mockup web ai .webp"
                 alt="Suite IA"
                 fill
+                sizes="(max-width: 768px) 100vw, 60vw"
                 className="object-cover"
               />
             </div>
@@ -96,9 +100,10 @@ export default function HistoireTimeline() {
           <div className="w-full">
             <div className="relative aspect-video rounded-lg overflow-hidden border border-neutral-200 dark:border-neutral-700 shadow-lg">
               <Image
-                src="/images/Mockup mobile app.png"
+                src="/images/Mockup mobile app.webp"
                 alt="Projets automatisés"
                 fill
+                sizes="(max-width: 768px) 100vw, 60vw"
                 className="object-cover"
               />
             </div>

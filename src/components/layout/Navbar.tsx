@@ -132,12 +132,24 @@ export default function Navbar() {
                             marginRight: isScrolled ? "0.5rem" : "0rem"
                         }}
                     >
-                        <Link href="/get-started">
+                        <Link
+                            href="/services#tarifs"
+                            onClick={(e) => {
+                                if (pathname === "/services") {
+                                    const target = document.getElementById("tarifs");
+                                    if (target) {
+                                        e.preventDefault();
+                                        target.scrollIntoView({ behavior: "smooth", block: "start" });
+                                    }
+                                }
+                            }}
+                        >
                             <GlassButton
-                                aria-label="Rejoignez-nous"
-                                className="text-white text-sm font-semibold"
+                                type="button"
+                                aria-label="Demander un devis gratuit"
+                                className="text-white text-sm font-semibold whitespace-nowrap"
                             >
-                                Rejoignez-nous
+                                Devis gratuit
                             </GlassButton>
                         </Link>
                     </motion.div>

@@ -76,9 +76,10 @@ export default function HeroService() {
             {/* Image Mobile */}
             <div className="block lg:hidden relative w-full max-w-[180px] sm:max-w-[220px] aspect-[3/4] mx-auto">
               <Image
-                src="/images/services/Hero Services mobile.png"
+                src="/images/services/Hero Services mobile.webp"
                 alt="Nos Services Mobile"
                 fill
+                sizes="(max-width: 640px) 180px, 220px"
                 className="object-contain drop-shadow-[0_0_30px_rgba(0,229,255,0.15)]"
                 priority
               />
@@ -87,9 +88,10 @@ export default function HeroService() {
             {/* Image Desktop */}
             <div className="hidden lg:block relative w-full h-[50vh] lg:h-[70vh] min-h-[400px] mx-auto">
               <Image
-                src="/images/services/Hero Service PC.png"
+                src="/images/services/Hero Service PC.webp"
                 alt="Nos Services PC"
                 fill
+                sizes="(max-width: 1024px) 100vw, 66vw"
                 className="object-contain drop-shadow-[0_0_40px_rgba(0,229,255,0.15)] scale-110"
                 priority
               />
